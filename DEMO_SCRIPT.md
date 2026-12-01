@@ -41,7 +41,7 @@ Wait for **Playwright release checks** to finish green before calling it CI proo
 For a before/after PR, on a new branch make the single exact edit below in `src/server.ts`:
 
 ```sh
-git switch -c demo/checkout-regression
+git switch -c demo/price-regression
 ```
 
 Change:
@@ -53,7 +53,7 @@ const chargedCents = checkoutRegression ? 4800 : 2400;
 to:
 
 ```ts
-const chargedCents = 4800; // DELIBERATE DEMO: doubles the advertised charge.
+const chargedCents = (checkoutRegression ? 4800 : 2400) * 2; // DELIBERATE DEMO regression.
 ```
 
 Run `npm run test:e2e` and confirm the same checkout mismatch, then:
@@ -61,7 +61,7 @@ Run `npm run test:e2e` and confirm the same checkout mismatch, then:
 ```sh
 git add src/server.ts
 git commit -m "demo: deliberately double sandbox checkout charge"
-git push -u origin demo/checkout-regression
+git push -u origin demo/price-regression
 ```
 
 Open a PR titled **DEMO ONLY: checkout regression caught by Playwright**. Describe the intentional USD 24 → 48 mismatch; link the red check and its failure-trace artifact. **Do not merge.** Keep the local source clean afterward with `git switch main`. Closing the demo PR is optional after recording. This manual PR step is outside the 15-minute target if authentication/CI waits take longer.

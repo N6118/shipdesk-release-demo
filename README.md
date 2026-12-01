@@ -1,5 +1,7 @@
 # Shipdesk · release-confidence demo
 
+[![Playwright release checks](https://github.com/N6118/shipdesk-release-demo/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/N6118/shipdesk-release-demo/actions/workflows/playwright.yml)
+
 A small, owned TypeScript agency portal with real same-origin HTTP requests, password login, session cookies, project CRUD, and a **synthetic** credit purchase. No external auth, payment provider, database, telemetry, or AI runtime is required. This is demo software for local/staging use with fictional data, not a production auth/payment implementation.
 
 ## Run
@@ -15,7 +17,7 @@ npm start
 
 Open **http://127.0.0.1:4173** (use this exact host). Sign in with `alex@example.test` / `Demo-only-2026!`. Stop the manual server before running tests; the test runner owns port 4173 and intentionally refuses to reuse it. To change the manual port, use `PORT=4174 npm start` and open the matching `127.0.0.1` URL.
 
-`npm run dev` builds and serves the app. There is no hot reload; rebuild after changing source. `npm run typecheck` checks app, config, and test TypeScript. `npm run verify` typechecks, builds, and runs the actual Chromium journeys. The lockfile pins dependency resolution. Browser installation is a free download, not a paid service. Npm cache, browser downloads, test results, and browser temporary files are kept under this track's directory by `.npmrc` and the Playwright wrapper.
+`npm run dev` builds and serves the app. There is no hot reload; rebuild after changing source. `npm run typecheck` checks app, config, and test TypeScript. `npm run verify` typechecks, builds, and runs the actual Chromium journeys. The lockfile pins dependency resolution. Browser installation is a free download, not a paid service. Local npm cache, browser downloads, test results, and browser temporary files stay under the app or its parent directory. On ephemeral Linux CI, browser temporary files use a short runner temp path to avoid Chromium's Unix socket path limit, and are removed after the command.
 
 ## The three agreed journeys
 
@@ -55,7 +57,7 @@ Open traces locally with the supplied command. They include synthetic DOM, reque
 
 ## GitHub Actions
 
-Push **this directory as repository root** so `.github/workflows/playwright.yml` is discovered. It runs on PRs, pushes to `main`/the demo branch, and manual dispatch. Node 24, `npm ci`, Chromium installation, typecheck, build, and the same three journeys run on Ubuntu. The workflow uploads **failure traces/screenshots on failure**, plus the HTML report/JSON results on completed runs, with seven-day retention. It needs read-only repository permission and no paid service or secrets. See [Playwright CI setup](https://playwright.dev/docs/ci-intro).
+Push **this directory as repository root** so `.github/workflows/playwright.yml` is discovered. It runs on PRs, pushes to `main`, and manual dispatch. Node 24, `npm ci`, Chromium installation, typecheck, build, and the same three journeys run on Ubuntu. The workflow uploads **failure traces/screenshots on failure**, plus the HTML report/JSON results on completed runs, with seven-day retention. It needs read-only repository permission and no paid service or secrets. See [Playwright CI setup](https://playwright.dev/docs/ci-intro).
 
 Manual dispatch has a `seed_regression` checkbox: checked = deliberate red test job with downloadable evidence; unchecked = clean run. The CI job uses the real test exit code, not the expected-failure wrapper. Verify the account's available Actions quota before use; no budget or spending limit changes are needed. When adapting delivery for a customer, routine execution belongs in **that customer's CI**, using authorized staging and synthetic data.
 

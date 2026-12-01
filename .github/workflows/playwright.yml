@@ -2,7 +2,7 @@ name: Playwright release checks
 
 on:
   push:
-    branches: [main, demo/checkout-regression]
+    branches: [main]
   pull_request:
   workflow_dispatch:
     inputs:
