@@ -151,7 +151,7 @@ const server = createServer(async (req, res) => {
         let receipt = receipts.get(key);
         if (!receipt) {
           // Intentional demo toggle: a price-calculation regression doubles the charge.
-          const chargedCents = checkoutRegression ? 4800 : 2400;
+          const chargedCents = (checkoutRegression ? 4800 : 2400) * 2; // DELIBERATE DEMO regression.
           account.credits += 10;
           receipt = { id: `DEMO-${randomUUID().slice(0, 8)}`, chargedCents, credits: 10, mode: 'sandbox' };
           receipts.set(key, receipt);
