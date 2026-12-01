@@ -4,7 +4,15 @@
 
 A small, owned TypeScript agency portal with real same-origin HTTP requests, password login, session cookies, project CRUD, and a **synthetic** credit purchase. No external auth, payment provider, database, telemetry, or AI runtime is required. This is demo software for local/staging use with fictional data, not a production auth/payment implementation.
 
-## Run
+## Hosted proof
+
+- **Clean baseline:** [all three journeys passed on Ubuntu](https://github.com/N6118/shipdesk-release-demo/actions/runs/46609247276).
+- **Deliberate regression:** [demo PR #1](https://github.com/N6118/shipdesk-release-demo/pull/1) has a one-line price bug. Its [hosted run](https://github.com/N6118/shipdesk-release-demo/actions/runs/46609358437) passed login/CRUD and failed checkout with **expected USD 24.00, received USD 48.00**. **Do not merge the demo PR.**
+- [Download the failure trace and screenshot](https://github.com/N6118/shipdesk-release-demo/actions/runs/46609358437/artifacts/15467602386) from the run (GitHub sign-in may be required). Artifacts expire after seven days; the local reproduction remains available.
+
+![Actual hosted failure: advertised USD 24.00, receipt USD 48.00](docs/evidence/checkout-failure.png)
+
+## Run locally
 
 Requires **Node 24** and npm. From this directory:
 

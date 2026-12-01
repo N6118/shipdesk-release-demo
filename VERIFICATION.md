@@ -2,7 +2,17 @@
 
 This repository is an owned synthetic example, not a customer case study. The latest hosted checks are available in [GitHub Actions](https://github.com/N6118/shipdesk-release-demo/actions/workflows/playwright.yml).
 
-## Local evidence · December 1, 2026
+## Hosted evidence · December 1, 2026
+
+| Run | Observed result |
+| --- | --- |
+| [Clean main](https://github.com/N6118/shipdesk-release-demo/actions/runs/46609247276) at code commit `af43df1` | **3 passed, 0 failed**, Ubuntu 24.04; 7.5 seconds for the test run. |
+| [Intentional regression PR #1](https://github.com/N6118/shipdesk-release-demo/pull/1), [run](https://github.com/N6118/shipdesk-release-demo/actions/runs/46609358437) at `6a3cd42` | **2 passed, 1 failed**, exactly J3's unchanged price assertion: expected USD 24.00, received USD 48.00. |
+| [Failure artifact](https://github.com/N6118/shipdesk-release-demo/actions/runs/46609358437/artifacts/15467602386) | Downloaded and inspected: a valid trace ZIP contains the sandbox response with `chargedCents: 4800`, plus a failure screenshot. No setup failure counted as regression proof. |
+
+Hosted results were checked from the uploaded JSON reports, not inferred from the workflow badge. Both runs had zero flaky/skipped tests. Failure artifacts expire December 8, 2026; rerun the demo if fresh evidence is needed. Subsequent publication changes contain only documentation and the synthetic CI screenshot.
+
+## Local evidence
 
 | Check | Observed result |
 | --- | --- |

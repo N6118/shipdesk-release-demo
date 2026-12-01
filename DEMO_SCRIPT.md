@@ -4,6 +4,8 @@ The app, three journeys, expected checkout regression, CI workflow, and trace co
 
 ## Preflight (before the recording slot)
 
+The canonical repo already has verified hosted proof: [green main run](https://github.com/N6118/shipdesk-release-demo/actions/runs/46609247276), [intentional regression PR](https://github.com/N6118/shipdesk-release-demo/pull/1), and [red checkout run with artifacts](https://github.com/N6118/shipdesk-release-demo/actions/runs/46609358437). You can record these directly; local reproduction below is optional. Keep the demo PR unmerged.
+
 ```sh
 cd shipdesk-release-demo
 npm ci
