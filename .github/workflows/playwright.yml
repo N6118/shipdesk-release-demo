@@ -1,0 +1,58 @@
+name: Playwright release checks
+
+on:
+  push:
+    branches: [main, demo/checkout-regression]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      seed_regression:
+        description: 'Deliberately double the sandbox checkout charge (expect red CI)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playwright-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CI: 'true'
+      # Regular runs stay green; only a manual demo request seeds the fault.
+      DEMO_CHECKOUT_REGRESSION: ${{ github.event.inputs.seed_regression == 'true' && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm run install:browsers:ci
+      - run: npm run typecheck
+      # Uses the ordinary test command: the intentional fault makes this job red.
+      - run: npm run test:e2e
+      - name: Upload failure traces and screenshots
+        if: ${{ failure() && !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-${{ github.run_id }}
+          path: artifacts/green/test-results/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Upload HTML report and machine-readable results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ github.run_id }}
+          path: |
+            artifacts/green/report/
+            artifacts/green/results.json
+          if-no-files-found: warn
+          retention-days: 7

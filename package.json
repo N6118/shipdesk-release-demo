@@ -1,0 +1,27 @@
+{
+  "name": "shipdesk-release-confidence-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Owned synthetic agency portal demonstrating three bounded Playwright journeys.",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.tests.json",
+    "start": "node dist/server.js",
+    "dev": "npm run build && npm start",
+    "install:browsers": "node scripts/playwright.mjs install --no-shell chromium",
+    "install:browsers:ci": "node scripts/playwright.mjs install --with-deps --no-shell chromium",
+    "test:e2e": "node scripts/playwright.mjs test",
+    "test:e2e:headed": "node scripts/playwright.mjs test --headed",
+    "demo:regression": "node scripts/regression.mjs",
+    "demo:trace": "node scripts/playwright.mjs show-trace artifacts/regression/checkout-trace.zip",
+    "demo:report": "node scripts/playwright.mjs show-report artifacts/regression/report",
+    "verify": "npm run typecheck && npm run build && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}
